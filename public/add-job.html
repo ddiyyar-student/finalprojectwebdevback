@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input id="title">
+<input id="company">
+<textarea id="description"></textarea>
+<button onclick="addJob()">Add</button>
+
+<script>
+async function addJob() {
+  const token = localStorage.getItem('token')
+  await fetch('/api/jobs', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    },
+    body: JSON.stringify({
+      title: title.value,
+      company: company.value,
+      description: description.value
+    })
+  })
+}
+</script>
+</body>
+</html>
