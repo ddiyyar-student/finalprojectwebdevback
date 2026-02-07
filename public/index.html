@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <title>Job Finder</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1>Jobs</h1>
-<div id="jobs"></div>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="add-job.html">Add Job</a>
+  <a href="login.html" id="loginLink">Login</a>
+  <a href="register.html" id="registerLink">Register</a>
+  <a href="#" id="logoutLink">Logout</a>
+</nav>
+
+<h1>Job Listings</h1>
+<div id="jobs" class="jobs-container"></div>
+
 <script src="js/jobs.js"></script>
 </body>
 </html>

@@ -8,6 +8,8 @@ async function register() {
       password: password.value
     })
   })
+  alert('Registered successfully')
+  window.location.href = 'login.html'
 }
 
 async function login() {
@@ -19,8 +21,13 @@ async function login() {
       password: password.value
     })
   })
-
   const data = await res.json()
+  if (!data.token) { alert('Login failed'); return; }
   localStorage.setItem('token', data.token)
-  location.href = '/'
+  window.location.href = 'index.html'
 }
+
+document.getElementById('logoutLink')?.addEventListener('click', () => {
+  localStorage.removeItem('token')
+  window.location.href = 'login.html'
+})

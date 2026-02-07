@@ -1,14 +1,30 @@
 <!DOCTYPE html>
 <html>
+<head>
+  <title>Add Job</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-<input id="title">
-<input id="company">
-<textarea id="description"></textarea>
-<button onclick="addJob()">Add</button>
+<h2>Add Job</h2>
+<input id="title" placeholder="Title">
+<input id="company" placeholder="Company">
+<textarea id="description" placeholder="Job Description"></textarea>
+<button onclick="addJob()">Add Job</button>
 
 <script>
 async function addJob() {
   const token = localStorage.getItem('token')
+  if (!token) { alert("Please login"); return; }
+
+  const titleValue = title.value.trim()
+  const companyValue = company.value.trim()
+  const descValue = description.value.trim()
+
+  if (!titleValue || !companyValue || !descValue) {
+    alert("All fields are required")
+    return
+  }
+
   await fetch('/api/jobs', {
     method: 'POST',
     headers: {
@@ -16,11 +32,16 @@ async function addJob() {
       'Authorization': 'Bearer ' + token
     },
     body: JSON.stringify({
-      title: title.value,
-      company: company.value,
-      description: description.value
+      title: titleValue,
+      company: companyValue,
+      description: descValue
     })
   })
+
+  alert('Job added')
+  title.value = ''
+  company.value = ''
+  description.value = ''
 }
 </script>
 </body>
